@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yadawi – Craft workshops across Algeria</title>
+<meta name="description" content="Book a seat in a small workshop with an Algerian artisan, from Kabyle pottery to Tuareg silver.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--ink:#0F1537;--indigo:#1D2B6B;--saf:#F4B73F;--sage:#7FA99B;--rose:#E58F8F;--chalk:#F5F7F4;--line:#D9DED8;--soft:#4a5072}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 1rem/1.6 Figtree,system-ui,sans-serif;background:var(--chalk);color:var(--ink)}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.08;letter-spacing:-.02em}
+a,button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--chalk);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;align-items:center;padding:.7rem clamp(1rem,4vw,3rem)}
+.brand{font-weight:800;font-size:1.55rem;display:flex;gap:.55rem;align-items:center;border:0;background:none;cursor:pointer}
+.brand svg{width:32px;border-radius:7px;display:block}
+nav{display:flex;gap:.25rem;flex:1;flex-wrap:wrap}
+nav button{border:0;background:none;padding:.45rem .85rem;border-radius:8px;cursor:pointer;font-weight:600}
+nav button[aria-current=page]{background:var(--indigo);color:#fff}
+.role{display:flex;align-items:center;gap:.5rem;font-size:.9rem}
+select,input{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:.5rem .7rem;width:100%}
+.role select{width:auto}
+main{padding:0 clamp(1rem,4vw,3rem) 3rem;max-width:1200px;margin:auto}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding:3.5rem 0 2rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);font-weight:800}
+.hero p{max-width:33rem;margin:1.2rem 0 1.8rem;font-size:1.15rem}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tiles>svg,.ph{width:100%;display:block;border-radius:6px;animation:pop .7s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i)*55ms);transition:transform .5s}
+.tiles>svg:hover{transform:rotate(90deg)}
+.ph{position:relative;overflow:hidden}.ph svg{width:100%;display:block}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.ph:hover img{transform:scale(1.08)}
+@keyframes pop{from{transform:scale(.4) rotate(-90deg);opacity:0}}
+.btn{display:inline-block;border:0;border-radius:10px;padding:.7rem 1.2rem;font-weight:600;cursor:pointer;background:var(--saf);color:var(--ink);text-decoration:none}
+.btn.dark{background:var(--indigo);color:#fff}
+.btn.ghost{background:none;border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.5rem 0}
+.bar input{max-width:260px}
+.chip{border:1.5px solid var(--ink);background:none;border-radius:99px;padding:.3rem .9rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+.card{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.art{height:180px;position:relative;overflow:hidden}.art svg{width:100%;height:100%;display:block}.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .art img{transform:scale(1.05)}
+.in{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card h3{font-size:1.25rem}
+.meta{font-size:.92rem;color:var(--soft)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding-top:.6rem}
+.price{font-weight:800;font-size:1.15rem}
+h2{font-size:2rem;margin:2.5rem 0 1rem}
+.panel{background:#fff;border-radius:14px;padding:1.1rem 1.4rem;margin-bottom:.9rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+.tag{font-size:.82rem;font-weight:600;padding:.15rem .65rem;border-radius:99px;background:var(--sage)}
+.tag.pending{background:var(--saf)}.tag.rejected{background:var(--rose)}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;background:#fff;padding:1.3rem;border-radius:14px;align-items:end}
+label{display:grid;gap:.25rem;font-weight:600;font-size:.9rem}
+dialog{border:0;border-radius:16px;padding:1.5rem;width:min(92vw,440px);margin:auto}
+dialog::backdrop{background:#0f1537aa}
+dialog form{display:grid;gap:.8rem}
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,200%);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;transition:transform .3s;z-index:9}
+#toast.on{transform:translate(-50%,0)}
+footer{text-align:center;font-size:.85rem;color:var(--soft);padding:2rem 1rem}
+.empty{padding:2rem;text-align:center;background:#fff;border-radius:14px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <button class="brand" data-go="workshops" aria-label="Yadawi home"><span id="logo"></span>Yadawi</button>
+  <nav id="nav" aria-label="Main"></nav>
+  <label class="role">Demo role
+    <select id="role">
+      <option value="guest">Guest</option>
+      <option value="participant">Participant</option>
+      <option value="artisan">Artisan (Samira K.)</option>
+      <option value="admin">Administrator</option>
+    </select>
+  </label>
+</header>
+<main id="app"></main>
+<footer>Web prototype for the Web Development module. All artisans and workshops are fictional sample data. Photos: Wikimedia Commons contributors, under their free licences.</footer>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const K='yadawi-v1';
+const COL=[['#1D2B6B','#F4B73F'],['#7FA99B','#1D2B6B'],['#F4B73F','#1D2B6B'],['#E58F8F','#1D2B6B'],['#8FB8E8','#1D2B6B'],['#1D2B6B','#7FA99B']];
+const seed=()=>({role:'guest',user:null,view:'workshops',filter:'All',q:'',id:7,b:[],w:[
+{id:1,t:'Shape and paint a Kabyle clay bowl',c:'Pottery',city:'Tizi Ouzou',a:'Samira K.',p:4500,s:8,h:3,ci:0,st:'approved',d:['2027-01-09','2027-01-23'],x:'Hand-build a bowl from local clay, then paint the geometric motifs of Kabyle villages.'},
+{id:2,t:'Weave a rug panel on a standing loom',c:'Weaving',city:'Ghardaïa',a:'Hadj Brahim',p:6000,s:6,h:4,ci:1,st:'approved',d:['2027-01-16','2027-02-06'],x:'Learn warp and weft, then weave a small panel in the patterns of the M\u2019zab.'},
+{id:3,t:'Gold-thread embroidery on velvet',c:'Embroidery',city:'Algiers',a:'Nadia M.',p:5500,s:10,h:3,ci:2,st:'approved',d:['2027-01-12','2027-01-26'],x:'Stitch a motif in gold thread, the technique behind the Algiers karakou.'},
+{id:4,t:'Hammer and engrave a copper tray',c:'Metalwork',city:'Constantine',a:'Rachid B.',p:7000,s:5,h:3,ci:3,st:'approved',d:['2027-02-13','2027-02-27'],x:'Engrave and hammer a tray following the copper tradition of Constantine.'},
+{id:5,t:'Forge a Tuareg silver pendant',c:'Jewellery',city:'Tamanrasset',a:'Moussa A.',p:8500,s:6,h:4,ci:4,st:'approved',d:['2027-03-06','2027-03-20'],x:'Cast and file a pendant while your host explains the symbols of Tuareg jewellery.'},
+{id:6,t:'Compose a star-pattern tile mosaic',c:'Mosaic',city:'Tlemcen',a:'Nassim T.',p:5000,s:8,h:3,ci:5,st:'pending',d:['2027-02-20'],x:'Cut and set glazed tiles into an eight-point star inspired by Tlemcen\u2019s mosaics.'}]});
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}S=S||seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const DA=n=>n.toLocaleString('en-US')+' DA';
+const booked=w=>S.b.filter(b=>b.w==w.id).reduce((n,b)=>n+b.n,0),left=w=>w.s-booked(w);
+
+const IMG={1:'Poterie kabyle.jpg',2:'Alger-AlgerieUnejeunetisserandedetapisdevantsonmetier A6.jpg',3:'Algerian Karakou.jpg',4:'Artisans du cuivre.jpg',5:'Algeria, tuareg, pettorale da donna sposata, in argento a latta, da ahaggar, ante 1953.jpg'};
+const PH={1:IMG[1],4:IMG[4],6:IMG[2],11:IMG[5]};
+const photo=(f,alt,w=700)=>f?`<img src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=${w}" alt="${alt}" loading="lazy" onerror="this.remove()">`:'';
+const tile=(a,b,i=0)=>`<svg viewBox="0 0 100 100" style="--i:${i}"><rect width="100" height="100" fill="${a}"/><g fill="${b}"><rect x="24" y="24" width="52" height="52"/><rect x="24" y="24" width="52" height="52" transform="rotate(45 50 50)"/></g><circle cx="50" cy="50" r="9" fill="${a}"/></svg>`;
+const art=w=>{const[a,b]=COL[w.ci%6];return `<svg viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice"><defs><pattern id="p${w.id}" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="${a}"/><g fill="${b}"><rect x="14" y="14" width="32" height="32"/><rect x="14" y="14" width="32" height="32" transform="rotate(45 30 30)"/></g><circle cx="30" cy="30" r="6" fill="${a}"/></pattern></defs><rect width="300" height="120" fill="url(#p${w.id})"/></svg>`};
+
+const card=w=>{const n=left(w);return `<article class="card"><div class="art">${art(w)}${photo(IMG[w.id],esc(w.c)+' craft')}</div><div class="in"><span class="meta">${esc(w.c)} in ${esc(w.city)}</span><h3>${esc(w.t)}</h3><p class="meta">${esc(w.x)}</p><p class="meta">With ${esc(w.a)}, ${w.h} hours</p><div class="row"><span class="price">${DA(w.p)}</span><button class="btn dark" data-book="${w.id}" ${n<1?'disabled':''}>${n<1?'Full':`Book (${n} left)`}</button></div></div></article>`};
+function grid(){const q=S.q.toLowerCase();const l=S.w.filter(w=>w.st=='approved'&&(S.filter=='All'||w.c==S.filter)&&(w.t+w.c+w.city+w.a).toLowerCase().includes(q));
+$('#grid').innerHTML=l.length?l.map(card).join(''):'<p class="empty">No workshop matches. Clear the search or pick another craft.</p>'}
+
+const NAV={guest:[['workshops','Workshops']],participant:[['workshops','Workshops'],['bookings','My bookings']],artisan:[['workshops','Workshops'],['mine','My workshops']],admin:[['workshops','Workshops'],['admin','Moderation']]};
+const STAT={approved:'Published',pending:'Waiting for review',rejected:'Declined'};
+const VIEWS={
+workshops:()=>{const cs=['All',...new Set(S.w.filter(w=>w.st=='approved').map(w=>w.c))];
+return `<section class="hero"><div><h1>Learn a craft from the hands that keep it alive.</h1><p>Book a seat in a small workshop with an Algerian artisan, from Kabyle pottery to Tuareg silver. You leave with something you made yourself.</p><a class="btn" href="#list">Browse workshops</a></div><div class="tiles" aria-hidden="true">${Array.from({length:12},(_,i)=>PH[i]?`<div class="ph" style="--i:${i}">${tile(COL[i%6][0],COL[i%6][1])}${photo(PH[i],'Algerian craft',500)}</div>`:tile(COL[i%6][0],COL[i%6][1],i)).join('')}</div></section>
+<div class="bar" id="list"><input id="q" type="search" placeholder="Search by craft or city" aria-label="Search workshops" value="${esc(S.q)}">${cs.map(c=>`<button class="chip" data-chip="${esc(c)}" aria-pressed="${S.filter==c}">${esc(c)}</button>`).join('')}</div><div class="grid" id="grid"></div>`},
+bookings:()=>{const l=S.b.filter(b=>S.user&&b.e==S.user.email);return `<h2>My bookings</h2>`+(l.length?l.map(b=>{const w=S.w.find(x=>x.id==b.w);return `<div class="panel"><div><h3>${esc(w.t)}</h3><p class="meta">${fmt(b.d)}, ${b.n} seat${b.n>1?'s':''}, ${DA(w.p*b.n)} to pay on site</p></div><button class="btn ghost" data-cancel="${b.id}">Cancel booking</button></div>`}).join(''):'<p class="empty">You have no bookings yet. Pick a workshop and reserve your seat.</p>')},
+mine:()=>{const l=S.w.filter(w=>w.a=='Samira K.');return `<h2>Propose a workshop</h2><form class="f" id="nw"><label>Title<input name="t" required></label><label>Craft<input name="c" required placeholder="e.g. Weaving"></label><label>City<input name="city" required></label><label>Price per seat (DA)<input name="p" type="number" min="500" required></label><label>Seats<input name="s" type="number" min="1" max="20" required></label><label>Duration (hours)<input name="h" type="number" min="1" max="8" required></label><label>Date<input name="d" type="date" required></label><label>Description<input name="x" required></label><div><button class="btn">Submit for review</button></div></form><h2>My workshops</h2>`+l.map(w=>`<div class="panel"><div><h3>${esc(w.t)}</h3><p class="meta">${booked(w)} of ${w.s} seats booked</p></div><span class="tag ${w.st}">${STAT[w.st]}</span></div>`).join('')},
+admin:()=>{const p=S.w.filter(w=>w.st=='pending');return `<h2>Moderation</h2><p class="meta">${S.w.filter(w=>w.st=='approved').length} published workshops, ${S.b.length} bookings.</p><h2 style="font-size:1.4rem">Waiting for review</h2>`+(p.length?p.map(w=>`<div class="panel"><div><h3>${esc(w.t)}</h3><p class="meta">${esc(w.a)}, ${esc(w.city)}, ${DA(w.p)}</p></div><div><button class="btn" data-mod="approved" data-id="${w.id}">Publish</button> <button class="btn ghost" data-mod="rejected" data-id="${w.id}">Decline</button></div></div>`).join(''):'<p class="empty">Nothing to review. New proposals from artisans appear here.</p>')}
+};
+
+function render(){
+ if(!NAV[S.role].some(n=>n[0]==S.view))S.view='workshops';
+ $('#nav').innerHTML=NAV[S.role].map(([v,l])=>`<button data-go="${v}" ${S.view==v?'aria-current="page"':''}>${l}</button>`).join('');
+ $('#role').value=S.role;
+ $('#app').innerHTML=VIEWS[S.view]();
+ if(S.view=='workshops')grid();
+ save();
+}
+function book(id){const w=S.w.find(x=>x.id==id),n=left(w),u=S.user||{};
+$('#dlg').innerHTML=`<form id="bf" data-id="${id}"><div class="art" style="margin:-1.5rem -1.5rem .2rem;height:150px">${art(w)}${photo(IMG[w.id],esc(w.c)+' craft')}</div><h3>${esc(w.t)}</h3><label>Date<select name="d">${w.d.map(d=>`<option value="${d}">${fmt(d)}</option>`).join('')}</select></label><label>Seats<input name="n" type="number" min="1" max="${n}" value="1" required></label><label>Your name<input name="name" required value="${esc(u.name||'')}"></label><label>Email<input name="e" type="email" required value="${esc(u.email||'')}"></label><div><button class="btn">Confirm booking</button> <button class="btn ghost" type="button" data-close>Cancel</button></div></form>`;
+$('#dlg').showModal()}
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-chip],[data-book],[data-cancel],[data-mod],[data-close]');if(!t)return;const D=t.dataset;
+ if(D.go){S.view=D.go;render()}
+ else if(D.chip){S.filter=D.chip;render()}
+ else if(D.book)book(D.book)
+ else if(D.cancel){S.b=S.b.filter(b=>b.id!=D.cancel);toast('Booking cancelled');render()}
+ else if(D.mod){S.w.find(w=>w.id==D.id).st=D.mod;toast(D.mod=='approved'?'Workshop published':'Workshop declined');render()}
+ else if('close' in D)$('#dlg').close()});
+document.addEventListener('submit',e=>{const f=e.target;
+ if(f.id=='bf'){e.preventDefault();const v=Object.fromEntries(new FormData(f)),w=S.w.find(x=>x.id==f.dataset.id),n=+v.n;
+  if(n>left(w)){toast('Only '+left(w)+' seats left');return}
+  S.user={name:v.name,email:v.e};if(S.role=='guest')S.role='participant';
+  S.b.push({id:Date.now(),w:w.id,d:v.d,n,e:v.e});$('#dlg').close();toast('Seat reserved for '+fmt(v.d));render()}
+ if(f.id=='nw'){e.preventDefault();const v=Object.fromEntries(new FormData(f));
+  S.w.push({id:S.id,t:v.t,c:v.c,city:v.city,a:'Samira K.',p:+v.p,s:+v.s,h:+v.h,ci:S.id%6,st:'pending',d:[v.d],x:v.x});S.id++;
+  toast('Sent to the administrator for review');render()}});
+document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;grid()}});
+$('#role').onchange=e=>{S.role=e.target.value;if(S.role=='participant'&&!S.user)S.user={name:'Amina B.',email:'amina@example.dz'};S.view='workshops';render()};
+$('#logo').innerHTML=tile('#1D2B6B','#F4B73F');
+render();
+</script>
+</body>
+</html>
